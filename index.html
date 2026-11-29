@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Para Ari ✨</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#f3ecff;--bg2:#d9c9ff;--ink:#3b2470;--soft:#6a4bb0;--card:rgba(255,255,255,.7);--btn:#6a4bb0;--btnink:#fff;--gold:#c98a00;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#120b2e;--bg2:#2a1a5e;--ink:#efe6ff;--soft:#c9b6ff;--card:rgba(255,255,255,.08);--btn:#c9b6ff;--btnink:#1b1040;--gold:#ffd66b}}
+:root[data-theme="dark"]{--bg1:#120b2e;--bg2:#2a1a5e;--ink:#efe6ff;--soft:#c9b6ff;--card:rgba(255,255,255,.08);--btn:#c9b6ff;--btnink:#1b1040;--gold:#ffd66b}
+*{box-sizing:border-box}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100%;background:linear-gradient(170deg,var(--bg1),var(--bg2));color:var(--ink);font-family:'Quicksand',system-ui,sans-serif;display:grid;place-items:center;overflow-x:hidden}
+main{width:min(92vw,560px);padding:2rem 1rem;text-align:center;position:relative;z-index:2}
+.moon{font-size:clamp(3rem,15vw,4.5rem);animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+h1{font-family:'Dancing Script','Brush Script MT',cursive;font-weight:700;font-size:clamp(2.8rem,13vw,5rem);line-height:1.05;margin:.2em 0}
+.sub{color:var(--gold);font-size:1.5rem;letter-spacing:.5em;margin:0}
+.card{background:var(--card);backdrop-filter:blur(8px);border-radius:28px;padding:1.4rem 1.2rem;margin:1.4rem 0;min-height:7.5rem;display:grid;place-items:center;font-size:1.2rem;line-height:1.6;font-weight:600;color:var(--soft)}
+button.next{font:inherit;font-weight:600;font-size:1.05rem;background:var(--btn);color:var(--btnink);border:0;border-radius:999px;padding:.9rem 1.8rem;cursor:pointer;transition:transform .15s}
+button.next:active{transform:scale(.95)}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.s{position:fixed;pointer-events:none;z-index:1;color:var(--gold);animation:tw 3s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.15;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+@media (prefers-reduced-motion:reduce){.moon,.s{animation:none}.s{opacity:.6}}
+</style>
+</head>
+<body>
+<main>
+  <div class="moon" aria-hidden="true">🌙</div>
+  <h1>Ari, sos hermosa</h1>
+  <p class="sub" aria-hidden="true">✦ ✦ ✦</p>
+  <div class="card" id="msg" aria-live="polite">Hay estrellas que tardan millones de años en llegar hasta acá. Vos llegaste y alcanzó para iluminar todo.</div>
+  <button class="next" id="n">Otro piropo, porfi 🌸</button>
+</main>
+<script>
+var M=[
+"Hay estrellas que tardan millones de años en llegar hasta acá. Vos llegaste y alcanzó para iluminar todo.",
+"Tu sonrisa le gana al sol de las doce del mediodía. Y el sol lo sabe.",
+"Hasta las flores se dan vuelta a mirarte cuando pasás.",
+"Los poetas se quedaron sin palabras cuando te vieron. Yo también.",
+"Si la belleza fuera una canción, vos serías la que nunca quiero que termine.",
+"Sos hermosa por fuera, hermosa por dentro y hermosa en todos los idiomas que existen.",
+"La luna se esconde cuando salís, porque sabe que no puede competir.",
+"Sos mi parte favorita de cualquier día. Y de los domingos, ni hablar. 🌷"];
+var i=0,msg=document.getElementById('msg');
+for(var k=0;k<22;k++){
+  var s=document.createElement('span');
+  s.className='s';s.textContent=Math.random()<.5?'✦':'·';
+  s.style.left=Math.random()*97+'vw';s.style.top=Math.random()*95+'vh';
+  s.style.fontSize=(.7+Math.random()*1.2)+'rem';
+  s.style.animationDelay=(Math.random()*3)+'s';
+  s.style.animationDuration=(2.5+Math.random()*3)+'s';
+  document.body.appendChild(s);
+}
+document.getElementById('n').onclick=function(){i=(i+1)%M.length;msg.textContent=M[i]};
+</script>
+</body>
+</html>
